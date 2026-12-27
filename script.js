@@ -115,11 +115,11 @@ function unlockStar() {
 // FIVE PHOTO MEMORY SLIDESHOW
 
 const memories = [
-    "IMG_8479.jpg",
-    "IMG_7550.jpg",
-    "IMG_8152.jpg",
-    "IMG_8651.jpg",
-    "IMG_9314.jpg"
+    "./images/IMG_8479.jpg",
+    "./images/IMG_7550.jpg",
+    "./images/IMG_8152.jpg",
+    "./images/IMG_8651.jpg",
+    "./images/IMG_9314.jpg"
 ];
 
 let currentPhoto = 0;
