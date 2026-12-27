@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter From Santa 🎅</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Great+Vibes&family=DM+Sans:wght@400;600&display=swap');
+
+:root {
+  --red: #a52832;
+  --green: #164c38;
+  --gold: #d9b66d;
+  --cream: #fff8e9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #234b3c, #0b211c 80%);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: normal;
+  color: var(--gold);
+  margin: 30px 0 5px;
+}
+
+.subtitle {
+  color: #d6d5c5;
+  letter-spacing: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.tree-area {
+  position: relative;
+  width: 320px;
+  height: 390px;
+  margin: 35px auto 0;
+}
+
+.tree {
+  position: absolute;
+  inset: 0;
+}
+
+.tree-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #176344;
+  filter: drop-shadow(0 5px 5px #071a13);
+}
+
+.layer1 {
+  top: 40px;
+  border-left-width: 85px;
+  border-right-width: 85px;
+  border-bottom-width: 120px;
+}
+
+.layer2 {
+  top: 105px;
+  border-left-width: 115px;
+  border-right-width: 115px;
+  border-bottom-width: 145px;
+}
+
+.layer3 {
+  top: 180px;
+  border-left-width: 145px;
+  border-right-width: 145px;
+  border-bottom-width: 165px;
+}
+
+.trunk {
+  position: absolute;
+  top: 325px;
+  left: 137px;
+  width: 46px;
+  height: 55px;
+  background: #68432c;
+}
+
+.star {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 48px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 12px #e9c66c);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 5px #e9c66c); }
+  to { filter: drop-shadow(0 0 20px #ffe7a2); }
+}
+
+.ornament {
+  position: absolute;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #e9c77c;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  box-shadow: 0 0 12px #0006;
+  transition: transform .25s;
+}
+
+.ornament:hover {
+  transform: scale(1.3);
+}
+
+.o1 { top: 105px; left: 145px; background: #b62d39; }
+.o2 { top: 175px; left: 82px; background: #d4a43f; }
+.o3 { top: 180px; left: 205px; background: #b62d39; }
+.o4 { top: 250px; left: 45px; background: #d4a43f; }
+.o5 { top: 265px; left: 145px; background: #b62d39; }
+.o6 { top: 245px; left: 240px; background: #d4a43f; }
+
+.tree-instructions {
+  color: #d9cba9;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+/* MAIN ENVELOPE */
+
+.envelope-section {
+  margin: 55px auto 70px;
+  max-width: 500px;
+  padding: 0 20px;
+}
+
+.envelope {
+  width: 230px;
+  height: 145px;
+  position: relative;
+  margin: 25px auto;
+  background: #e8d4a9;
+  cursor: pointer;
+  box-shadow: 0 10px 35px #0007;
+  transition: transform .3s;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.envelope:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #d2b986;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  z-index: 2;
+  transform-origin: top;
+  transition: transform .8s;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.envelope:after {
+  content: '✉';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #a52832;
+  font-size: 45px;
+  z-index: 3;
+}
+
+.shake-btn, .open-btn {
+  background: var(--gold);
+  border: none;
+  color: #342414;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 8px;
+  font-family: inherit;
+  transition: .2s;
+}
+
+.shake-btn:hover, .open-btn:hover {
+  background: #f5d996;
+  transform: scale(1.05);
+}
+
+.hint {
+  font-size: 12px;
+  color: #c8c4b3;
+  margin-top: 15px;
+}
+
+/* LETTER MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 20;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.modal.show {
+  display: flex;
+  animation: fade .35s;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.letter {
+  background: var(--cream);
+  color: #38291e;
+  max-width: 470px;
+  width: 100%;
+  padding: 35px;
+  border: 5px double #c5a45e;
+  border-radius: 4px;
+  text-align: left;
+  position: relative;
+  animation: appear .5s;
+}
+
+@keyframes appear {
+  from { transform: translateY(30px) scale(.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.letter h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 39px;
+  color: #9e2833;
+  font-weight: normal;
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.letter p {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 30px !important;
+  text-align: right;
+  color: #9e2833;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 24px;
+  border: none;
+  background: none;
+  color: #9e2833;
+  cursor: pointer;
+}
+
+footer {
+  color: #9eac9e;
+  font-size: 11px;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas class="snow" id="snow"></canvas>
+
+<h1>A Little Christmas Magic</h1>
+<div class="subtitle">A special delivery from the North Pole</div>
+
+<!-- CHRISTMAS TREE -->
+
+<div class="tree-area">
+  <div class="tree">
+    <div class="star">★</div>
+    <div class="tree-layer layer1"></div>
+    <div class="tree-layer layer2"></div>
+    <div class="tree-layer layer3"></div>
+    <div class="trunk"></div>
+
+    <button class="ornament o1" onclick="showLetter(0)">✉</button>
+    <button class="ornament o2" onclick="showLetter(1)">★</button>
+    <button class="ornament o3" onclick="showLetter(2)">✉</button>
+    <button class="ornament o4" onclick="showLetter(3)">★</button>
+    <button class="ornament o5" onclick="showLetter(4)">✉</button>
+    <button class="ornament o6" onclick="showLetter(5)">★</button>
+  </div>
+</div>
+
+<div class="tree-instructions">
+  ✦ CLICK THE ORNAMENTS TO DISCOVER THEIR SECRETS ✦
+</div>
+
+<!-- MAIN LETTER -->
+
+<div class="envelope-section">
+  <h2 style="font-family:'Playfair Display';font-size:20px">
+    One last thing...
+  </h2>
+
+  <div class="envelope" id="envelope" onclick="openMainLetter()"></div>
+
+  <button class="shake-btn" onclick="enableShake()">
+    📱 Enable Shake to Open
+  </button>
+
+  <button class="open-btn" onclick="openMainLetter()">
+    Open Santa's Letter ✨
+  </button>
+
+  <div class="hint">
+    Give your phone a little shake to reveal your special letter.
+  </div>
+</div>
+
+<footer>Made with a little Christmas magic · North Pole 🎄</footer>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+  <div class="letter">
+    <button class="close" onclick="closeLetter()">×</button>
+    <h2 id="letterTitle">A Little Surprise</h2>
+    <div id="letterContent"></div>
+  </div>
+</div>
+
+<script>
+
+// EDIT YOUR ORNAMENT LETTERS HERE
+
+const letters = [
+  {
+    title: "A Little Reminder",
+    content: "Dear you,<br><br>Never forget how special the little moments can be. Christmas is about making memories, appreciating people and enjoying the unexpected.<br><br>With love,<br>Santa's Workshop"
+  },
+  {
+    title: "A Christmas Wish",
+    content: "May the coming year bring you new adventures, unexpected opportunities and plenty of reasons to smile."
+  },
+  {
+    title: "A Secret Message",
+    content: "Psst... Santa has been keeping a little secret. You're much more appreciated than you probably realize."
+  },
+  {
+    title: "A Wish for You",
+    content: "Wishing you a year full of happiness, success, good health and unforgettable memories."
+  },
+  {
+    title: "A Little Magic",
+    content: "Sometimes the best presents aren't wrapped in paper. They're the people, moments and memories that stay with us."
+  },
+  {
+    title: "From the North Pole",
+    content: "Keep being curious, keep dreaming big and never lose your sense of wonder."
+  }
+];
+
+// MAIN LETTER
+
+const mainLetter = `
+<p>Dear [NAME],</p>
+
+<p>
+Ho ho ho! 🎅
+<br><br>
+I've travelled all the way from the North Pole to deliver something special.
+</p>
+
+<p>
+[WRITE YOUR MAIN CHRISTMAS LETTER HERE]
+</p>
+
+<p>
+I hope your Christmas is filled with happiness, laughter and beautiful memories.
+</p>
+
+<p class="signature">
+Merry Christmas!<br>
+Santa Claus 🎅
+</p>
+`;
+
+function showLetter(index) {
+  document.getElementById('letterTitle').innerHTML =
+    letters[index].title;
+
+  document.getElementById('letterContent').innerHTML =
+    '<p>' + letters[index].content + '</p>';
+
+  document.getElementById('modal').classList.add('show');
+}
+
+function openMainLetter() {
+  const envelope = document.getElementById('envelope');
+  envelope.classList.add('open');
+
+  setTimeout(() => {
+    document.getElementById('letterTitle').innerHTML =
+      'A Special Delivery 🎄';
+
+    document.getElementById('letterContent').innerHTML =
+      mainLetter;
+
+    document.getElementById('modal').classList.add('show');
+  }, 500);
+}
+
+function closeLetter() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+function closeOutside(event) {
+  if (event.target.id === 'modal') closeLetter();
+}
+
+// SHAKE DETECTION
+
+let lastShake = 0;
+
+async function enableShake() {
+  // iPhone requires permission after a user interaction.
+  if (
+    typeof DeviceMotionEvent !== 'undefined' &&
+    typeof DeviceMotionEvent.requestPermission === 'function'
+  ) {
+    try {
+      const permission =
+        await DeviceMotionEvent.requestPermission();
+
+      if (permission !== 'granted') {
+        alert('Motion permission was not granted. Use the open button instead.');
+        return;
+      }
+    } catch (error) {
+      alert('Shake detection is unavailable. Use the open button instead.');
+      return;
+    }
+  }
+
+  window.addEventListener('devicemotion', detectShake);
+
+  alert('Shake detection enabled! Give your phone a little shake 🎄');
+}
+
+function detectShake(event) {
+  const acceleration = event.accelerationIncludingGravity;
+  if (!acceleration) return;
+
+  const total =
+    Math.abs(acceleration.x || 0) +
+    Math.abs(acceleration.y || 0) +
+    Math.abs(acceleration.z || 0);
+
+  const now = Date.now();
+
+  if (total > 35 && now - lastShake > 1800) {
+    lastShake = now;
+    openMainLetter();
+  }
+}
+
+// FALLING SNOW
+
+const canvas = document.getElementById('snow');
+const ctx = canvas.getContext('2d');
+
+let flakes = [];
+
+function resizeSnow() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  flakes = Array.from({length: 90}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: Math.random() * 2.5 + 1,
+    speed: Math.random() * 1.5 + .5
+  }));
+}
+
+function drawSnow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = 'rgba(255,255,255,.8)';
+
+  flakes.forEach(flake => {
+    ctx.beginPath();
+    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    flake.y += flake.speed;
+
+    if (flake.y > canvas.height) {
+      flake.y = -5;
+      flake.x = Math.random() * canvas.width;
+    }
+  });
+
+  requestAnimationFrame(drawSnow);
+}
+
+window.addEventListener('resize', resizeSnow);
+resizeSnow();
+drawSnow();
+
+</script>
+
+</body>
+</html>
