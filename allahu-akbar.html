@@ -313,7 +313,7 @@ footer {
 
 <canvas class="snow" id="snow"></canvas>
 
-<h1>A Little Christmas Magic</h1>
+<h1>For Jeta Sylejmani</h1>
 <div class="subtitle">A special delivery from the North Pole</div>
 
 <!-- CHRISTMAS TREE -->
@@ -326,11 +326,11 @@ footer {
     <div class="tree-layer layer3"></div>
     <div class="trunk"></div>
 
-    <button class="ornament o1" onclick="showLetter(0)">✉</button>
+    <button class="ornament o1" onclick="showLetter(0)">★</button>
     <button class="ornament o2" onclick="showLetter(1)">★</button>
-    <button class="ornament o3" onclick="showLetter(2)">✉</button>
+    <button class="ornament o3" onclick="showLetter(2)">★</button>
     <button class="ornament o4" onclick="showLetter(3)">★</button>
-    <button class="ornament o5" onclick="showLetter(4)">✉</button>
+    <button class="ornament o5" onclick="showLetter(4)">★</button>
     <button class="ornament o6" onclick="showLetter(5)">★</button>
   </div>
 </div>
@@ -343,17 +343,17 @@ footer {
 
 <div class="envelope-section">
   <h2 style="font-family:'Playfair Display';font-size:20px">
-    One last thing...
+    Hej mos e harro qita...
   </h2>
 
   <div class="envelope" id="envelope" onclick="openMainLetter()"></div>
 
   <button class="shake-btn" onclick="enableShake()">
-    📱 Enable Shake to Open
+    Enable Shake to Open
   </button>
 
   <button class="open-btn" onclick="openMainLetter()">
-    Open Santa's Letter ✨
+    Open Santa's Letter 
   </button>
 
   <div class="hint">
@@ -361,7 +361,7 @@ footer {
   </div>
 </div>
 
-<footer>Made with a little Christmas magic · North Pole 🎄</footer>
+<footer>Made with MC COCI magic · North Pole 🎄</footer>
 
 <!-- MODAL -->
 
@@ -375,57 +375,53 @@ footer {
 
 <script>
 
-// EDIT YOUR ORNAMENT LETTERS HERE
+// stolite
 
 const letters = [
   {
     title: "A Little Reminder",
-    content: "Dear you,<br><br>Never forget how special the little moments can be. Christmas is about making memories, appreciating people and enjoying the unexpected.<br><br>With love,<br>Santa's Workshop"
+    content: "Dear Jeta,<br><br>Mos e harro kurr vleren tane, as mos e le kerkon me ta ul vleren.<br><br>with love,<br>one of santas elfs (malti)"
   },
   {
-    title: "A Christmas Wish",
-    content: "May the coming year bring you new adventures, unexpected opportunities and plenty of reasons to smile."
+    title: "Favorite memory sivjet",
+    content: "Memorje jem e preferume sivjet me ty u kan ose Sunny Hilli ose mas msimi ne doors."
   },
   {
     title: "A Secret Message",
-    content: "Psst... Santa has been keeping a little secret. You're much more appreciated than you probably realize."
+    content: "Hej... Babadimri ka dasht met than diqka, fort ta kan gjinja inatin."
   },
   {
     title: "A Wish for You",
-    content: "Wishing you a year full of happiness, success, good health and unforgettable memories."
+    content: "Uroj qe ky vit tka msu shum(qe ska duo ma tfort se Malti Melosi), edhe se ky vit tbjen dashuri, prosperitet edhe shum shum pare :)"
   },
   {
-    title: "A Little Magic",
-    content: "Sometimes the best presents aren't wrapped in paper. They're the people, moments and memories that stay with us."
+    title: "Melos Poetic Time",
+    content: "Yesterday is history, tomorrow is a mystery, but today is a gift that's why it's called the present. - Master Oogway"
   },
   {
-    title: "From the North Pole",
-    content: "Keep being curious, keep dreaming big and never lose your sense of wonder."
+    title: "'SECRET' message",
+    content: "Kurr mos lsho pe, edhe mos GABOOOOO me dal najher para testi"
   }
 ];
 
 // MAIN LETTER
 
 const mainLetter = `
-<p>Dear [NAME],</p>
-
-<p>
-Ho ho ho! 🎅
+<p>Dear Jeta,</p>
 <br><br>
-I've travelled all the way from the North Pole to deliver something special.
+<p>
+Hi jeta, I took the time me ta shkru qit kartoline, se e di sa shum tpelqejn kartolinat.
+<br>
+Deshta me te thane qe je nja prej njerzve qe nihna ma se shumti rehat kur jom me ta, e ki nifar ideali te shoqnise qysh e kom edhe une edhe noshta per qata jena bo shum close. Je prej njerzve ma pure qe kan pa syt e mij najher, njeri ni ftyrsh, edhe i love qysh ki qef me kan nonchalant ama sje. Je njeri shum funny, nuk shkon ni llaf pa ma lshu ti mu ni hajgare ose pa mshti me kesh. I love qe je edhe mean ama you do it in a funny way, definitivisht ma prish diten kur nuk tshoh tu kesh. 
 </p>
 
 <p>
-[WRITE YOUR MAIN CHRISTMAS LETTER HERE]
-</p>
-
-<p>
-I hope your Christmas is filled with happiness, laughter and beautiful memories.
+Te dua Jeta, many more together.
 </p>
 
 <p class="signature">
-Merry Christmas!<br>
-Santa Claus 🎅
+Ms: "a tkom xhan" <br>
+Melos Curri aka 🎅
 </p>
 `;
 
@@ -462,7 +458,7 @@ function closeOutside(event) {
   if (event.target.id === 'modal') closeLetter();
 }
 
-// SHAKE DETECTION
+// Rihanna
 
 let lastShake = 0;
 
@@ -508,7 +504,7 @@ function detectShake(event) {
   }
 }
 
-// FALLING SNOW
+// fjollat e bores
 
 const canvas = document.getElementById('snow');
 const ctx = canvas.getContext('2d');
