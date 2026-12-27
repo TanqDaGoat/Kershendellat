@@ -309,20 +309,30 @@ footer {
 </style>
 </head>
 
-<div class="photo-modal" id="photoModal">
+<div class="modal" id="photoModal">
 
-    <button class="photo-close" onclick="closeMemories()">×</button>
+    <div class="letter photo-letter">
 
-    <h2>Our Memories ❤️</h2>
+        <button class="close" onclick="closeMemories()">×</button>
 
-    <div class="photo-counter" id="photoCounter">1 / 5</div>
+        <h2>Our Memories</h2>
 
-    <img id="memoryPhoto"
-         src="images/photo1.jpg"
-         onclick="nextPhoto()"
-         alt="Our memories">
+        <div class="photo-counter" id="photoCounter">
+            1 / 5
+        </div>
 
-    <p>Preke foton per me pa tjetren.</p>
+        <img
+            id="memoryPhoto"
+            src="images/photo1.jpg"
+            onclick="nextPhoto()"
+            alt="Our memories"
+        >
+
+        <p class="photo-hint">
+            Prekna neve me pa edhe ni memorje.
+        </p>
+
+    </div>
 
 </div>
 
