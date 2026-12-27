@@ -133,7 +133,7 @@ function openMemories() {
     currentPhoto = 0;
 
     document.getElementById("photoModal")
-        .classList.add("active");
+        .classList.add("show");
 
     updatePhoto();
 }
@@ -162,5 +162,5 @@ function updatePhoto() {
 function closeMemories() {
 
     document.getElementById("photoModal")
-        .classList.remove("active");
+        .classList.remove("show");
 }

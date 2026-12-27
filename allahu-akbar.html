@@ -471,20 +471,7 @@ function showLetter(index) {
     document.getElementById('modal').classList.add('show');
 }
 
-function openMainLetter() {
-  const envelope = document.getElementById('envelope');
-  envelope.classList.add('open');
 
-  setTimeout(() => {
-    document.getElementById('letterTitle').innerHTML =
-      'A Special Delivery 🎄';
-
-    document.getElementById('letterContent').innerHTML =
-      mainLetter;
-
-    document.getElementById('modal').classList.add('show');
-  }, 500);
-}
 
 function closeLetter() {
   document.getElementById('modal').classList.remove('show');
@@ -494,96 +481,14 @@ function closeOutside(event) {
   if (event.target.id === 'modal') closeLetter();
 }
 
-// Rihanna
 
-let lastShake = 0;
-
-async function enableShake() {
-  // iPhone requires permission after a user interaction.
-  if (
-    typeof DeviceMotionEvent !== 'undefined' &&
-    typeof DeviceMotionEvent.requestPermission === 'function'
-  ) {
-    try {
-      const permission =
-        await DeviceMotionEvent.requestPermission();
-
-      if (permission !== 'granted') {
-        alert('Motion permission was not granted. Use the open button instead.');
-        return;
-      }
-    } catch (error) {
-      alert('Shake detection is unavailable. Use the open button instead.');
-      return;
-    }
-  }
-
-  window.addEventListener('devicemotion', detectShake);
-
-  alert('Shake detection enabled! Give your phone a little shake 🎄');
-}
-
-function detectShake(event) {
-  const acceleration = event.accelerationIncludingGravity;
-  if (!acceleration) return;
-
-  const total =
-    Math.abs(acceleration.x || 0) +
-    Math.abs(acceleration.y || 0) +
-    Math.abs(acceleration.z || 0);
-
-  const now = Date.now();
-
-  if (total > 35 && now - lastShake > 1800) {
-    lastShake = now;
-    openMainLetter();
-  }
-}
-
-// fjollat e bores
-
-const canvas = document.getElementById('snow');
-const ctx = canvas.getContext('2d');
-
-let flakes = [];
-
-function resizeSnow() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  flakes = Array.from({length: 90}, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    radius: Math.random() * 2.5 + 1,
-    speed: Math.random() * 1.5 + .5
-  }));
-}
-
-function drawSnow() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = 'rgba(255,255,255,.8)';
-
-  flakes.forEach(flake => {
-    ctx.beginPath();
-    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-    ctx.fill();
-
-    flake.y += flake.speed;
-
-    if (flake.y > canvas.height) {
-      flake.y = -5;
-      flake.x = Math.random() * canvas.width;
-    }
-  });
-
-  requestAnimationFrame(drawSnow);
-}
-
-window.addEventListener('resize', resizeSnow);
-resizeSnow();
-drawSnow();
 
 </script>
+
+<script src="funksionet.js"></script>
+
+</body>
+</html>
 
 </body>
 </html>
