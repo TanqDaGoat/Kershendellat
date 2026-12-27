@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Letter From Santa 🎅</title>
+<title>A Letter From Baca Lut 🎅</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Great+Vibes&family=DM+Sans:wght@400;600&display=swap');
@@ -309,6 +309,23 @@ footer {
 </style>
 </head>
 
+<div class="photo-modal" id="photoModal">
+
+    <button class="photo-close" onclick="closeMemories()">×</button>
+
+    <h2>Our Memories ❤️</h2>
+
+    <div class="photo-counter" id="photoCounter">1 / 5</div>
+
+    <img id="memoryPhoto"
+         src="images/photo1.jpg"
+         onclick="nextPhoto()"
+         alt="Our memories">
+
+    <p>Preke foton per me pa tjetren.</p>
+
+</div>
+
 <body>
 
 <canvas class="snow" id="snow"></canvas>
@@ -320,7 +337,10 @@ footer {
 
 <div class="tree-area">
   <div class="tree">
-    <div class="star">★</div>
+    <button class="star locked" id="memoryStar"
+        onclick="openMemories()" disabled>
+    ★
+    </button>
     <div class="tree-layer layer1"></div>
     <div class="tree-layer layer2"></div>
     <div class="tree-layer layer3"></div>
@@ -348,13 +368,14 @@ footer {
 
   <div class="envelope" id="envelope" onclick="openMainLetter()"></div>
 
-  <button class="shake-btn" onclick="enableShake()">
-    Enable Shake to Open
-  </button>
+<button class="shake-btn" onclick="enableShake()">
+    📱 Enable Shake
+</button>
 
-  <button class="open-btn" onclick="openMainLetter()">
-    Open Santa's Letter 
-  </button>
+<button class="open-btn" id="openButton"
+        onclick="openMainLetter()" disabled>
+    🔒 Shake to Unlock
+</button>
 
   <div class="hint">
     Give your phone a little shake to reveal your special letter.
@@ -409,6 +430,7 @@ const letters = [
 const mainLetter = `
 <p>Dear Jeta,</p>
 <br><br>
+
 <p>
 Hi jeta, I took the time me ta shkru qit kartoline, se e di sa shum tpelqejn kartolinat.
 <br>
@@ -426,13 +448,17 @@ Melos Curri aka 🎅
 `;
 
 function showLetter(index) {
-  document.getElementById('letterTitle').innerHTML =
-    letters[index].title;
 
-  document.getElementById('letterContent').innerHTML =
-    '<p>' + letters[index].content + '</p>';
+    // Register this ornament as opened
+    checkOrnaments(index);
 
-  document.getElementById('modal').classList.add('show');
+    document.getElementById('letterTitle').innerHTML =
+        letters[index].title;
+
+    document.getElementById('letterContent').innerHTML =
+        '<p>' + letters[index].content + '</p>';
+
+    document.getElementById('modal').classList.add('show');
 }
 
 function openMainLetter() {
